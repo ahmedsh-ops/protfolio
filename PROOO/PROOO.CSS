@@ -224,7 +224,7 @@ header {
     }
 }
 
-header video {
+header .oneimg{
     position: absolute;
     top: 0;
     left: 0;
