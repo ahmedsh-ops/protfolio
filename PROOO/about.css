@@ -72,11 +72,10 @@
 .premium-img-wrapper {
     position: relative;
     width: 100%;
-    height: 700px;
+    height: 800px;
     border-radius: 0;
     overflow: hidden;
     box-shadow: none;
-    border: 1px solid #ccc;
 }
 
 .premium-img-wrapper::after {
@@ -85,14 +84,12 @@
 
 .premium-img {
     width: 100%;
-    height: 100%;
+    height: 90%;
     object-fit: cover;
-    transition: transform 0.5s ease;
+    image-rendering: optimizeQuality;
+    
 }
 
-.premium-img-wrapper:hover .premium-img {
-    transform: scale(1.05);
-}
 
 @media (max-width: 1000px) {
     .about-premium-grid {
