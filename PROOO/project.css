@@ -1,0 +1,478 @@
+/* ==========================================================
+   hanssen.css — page styles for hanssen.html
+   Base (nav, footer, loader, cursor, grid background) comes
+   from PROOO.CSS. This file only styles the project page.
+   ========================================================== */
+
+.hx {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* ---------- HERO ---------- */
+
+.hx-hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 16vh 40px 10vh;
+}
+
+.hx-kicker {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.78rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #8f8f8f;
+}
+
+.hx-title {
+    font-family: "Playfair Display", serif;
+    font-weight: 900;
+    font-size: clamp(4rem, 15vw, 16rem);
+    line-height: 0.82;
+    letter-spacing: -0.05em;
+    color: #0b0b0b;
+    margin-top: 2vh;
+}
+
+.hx-rule {
+    width: 100%;
+    height: 1px;
+    background-color: #0b0b0b;
+    margin: 3vh 0 2.4vh;
+}
+
+.hx-sub {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.82rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #555555;
+}
+
+.hx-statement {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(1.3rem, 2.6vw, 2.4rem);
+    line-height: 1.35;
+    color: #0b0b0b;
+    margin-top: 3.5vh;
+    max-width: 22ch;
+}
+
+.hx-statement em {
+    font-style: italic;
+    color: #ff4925;
+}
+
+.hx-scroll {
+    position: absolute;
+    left: 40px;
+    bottom: 5vh;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    color: #8f8f8f;
+}
+
+.hx-scroll i {
+    display: block;
+    width: 60px;
+    height: 1px;
+    background-color: #8f8f8f;
+    animation: hxLine 2.4s ease-in-out infinite;
+}
+
+@keyframes hxLine {
+    0%, 100% { transform: scaleX(0.35); transform-origin: left; opacity: 0.4; }
+    50%      { transform: scaleX(1);    transform-origin: left; opacity: 1; }
+}
+
+/* ---------- LIVE SITE BUTTON ---------- */
+
+.hx-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    width: max-content;
+    margin-top: 5vh;
+    padding: 17px 40px;
+    background-color: #0b0b0b;
+    color: #ffffff;
+    text-decoration: none;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.hx-btn span {
+    font-size: 1.05rem;
+    line-height: 1;
+    transition: transform 0.3s ease;
+}
+
+.hx-btn:hover {
+    background-color: #ff4925;
+    color: #ffffff;
+}
+
+.hx-btn:hover span {
+    transform: translate(3px, -3px);
+}
+
+.hx-cta {
+    display: flex;
+    justify-content: center;
+    padding: 9vh 40px 12vh;
+}
+
+.hx-btn-lg {
+    margin-top: 0;
+    padding: 22px 56px;
+    font-size: 0.95rem;
+}
+
+/* ---------- LEAD IMAGE ---------- */
+
+.hx-lead {
+    margin: 0;
+    width: 100%;
+    line-height: 0;
+    background-color: #f5f5f5;
+}
+
+.hx-lead img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ---------- META STRIP ---------- */
+
+.hx-meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    border-top: 1px solid #0b0b0b;
+    border-bottom: 1px solid #0b0b0b;
+    padding: 40px;
+    margin: 0 40px;
+}
+
+.hx-meta-item span {
+    display: block;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    color: #8f8f8f;
+    margin-bottom: 12px;
+}
+
+.hx-meta-item p {
+    font-family: "Playfair Display", serif;
+    font-size: 1.15rem;
+    color: #0b0b0b;
+}
+
+/* ---------- TEXT BLOCKS ---------- */
+
+.hx-block {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 40px;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 12vh 40px;
+}
+
+.hx-num {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 500;
+    color: #ff4925;
+    line-height: 1;
+}
+
+.hx-h2 {
+    font-family: "Playfair Display", serif;
+    font-weight: 500;
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #0b0b0b;
+    margin-bottom: 32px;
+}
+
+.hx-p {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #333333;
+    max-width: 62ch;
+}
+
+/* ---------- NUMBERED LIST ---------- */
+
+.hx-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.hx-list li {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 20px;
+    padding: 26px 0;
+    border-top: 1px solid #e0e0e0;
+}
+
+.hx-list li:last-child {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.hx-list li span {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    color: #ff4925;
+    padding-top: 6px;
+}
+
+.hx-list li p {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: #333333;
+    max-width: 62ch;
+}
+
+/* ---------- GALLERY ---------- */
+
+.hx-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px 10vh;
+}
+
+.hx-gallery figure {
+    margin: 0;
+    line-height: 0;
+    background-color: #f5f5f5;
+}
+
+.hx-gallery img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ---------- DETAIL CARDS ---------- */
+
+.hx-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 60px;
+}
+
+.hx-card {
+    padding: 28px 0;
+    border-top: 1px solid #e0e0e0;
+}
+
+.hx-card span {
+    display: block;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    color: #ff4925;
+    margin-bottom: 14px;
+}
+
+.hx-card p {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #333333;
+}
+
+/* ---------- STACK ---------- */
+
+.hx-stack {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 40px 12vh;
+}
+
+.hx-chips {
+    list-style: none;
+    padding: 0;
+    margin: 26px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hx-chips li {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.78rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #0b0b0b;
+    border: 1px solid #0b0b0b;
+    border-radius: 100px;
+    padding: 11px 22px;
+}
+
+/* ---------- PULL QUOTE ---------- */
+
+.hx-quote {
+    padding: 14vh 40px;
+    text-align: center;
+    border-top: 1px solid #0b0b0b;
+    border-bottom: 1px solid #0b0b0b;
+    margin: 0 40px;
+}
+
+.hx-quote p {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(1.6rem, 4.6vw, 4rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #0b0b0b;
+}
+
+.hx-quote em {
+    font-style: italic;
+    color: #ff4925;
+}
+
+/* ---------- NEXT PROJECT ---------- */
+
+.hx-next {
+    position: relative;
+    display: block;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: #0b0b0b;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12vh 40px;
+    margin-top: 0;
+    transition: background-color 0.4s ease;
+}
+
+.hx-next:hover {
+    background-color: #ff4925;
+}
+
+.hx-next .hx-kicker {
+    color: #8f8f8f;
+}
+
+.hx-next:hover .hx-kicker {
+    color: #ffffff;
+}
+
+.hx-next h3 {
+    font-family: "Playfair Display", serif;
+    font-weight: 900;
+    font-size: clamp(3rem, 10vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: #ffffff;
+    margin-top: 20px;
+}
+
+.hx-next-arrow {
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1;
+    transition: transform 0.4s ease;
+}
+
+.hx-next:hover .hx-next-arrow {
+    transform: translateY(-50%) translateX(14px);
+}
+
+/* ---------- REVEAL ---------- */
+
+/* Content is visible by default. The hidden state only applies once
+   JS has marked the page, so nothing can ever get stuck invisible. */
+.hx-anim .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+}
+
+.reveal {
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hx-anim .reveal.in {
+    opacity: 1;
+    transform: none;
+}
+
+.hx-anim .reveal-img {
+    opacity: 0;
+    transform: scale(0.97);
+}
+
+.reveal-img {
+    transition: opacity 1s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hx-anim .reveal-img.in {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 1000px) {
+    .hx-hero { padding: 14vh 22px 8vh; }
+    .hx-scroll { left: 22px; bottom: 4vh; }
+    .hx-meta {
+        grid-template-columns: 1fr 1fr;
+        gap: 26px;
+        padding: 30px 22px;
+        margin: 0 22px;
+    }
+    .hx-block {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 8vh 22px;
+    }
+    .hx-gallery {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 0 22px 8vh;
+    }
+    .hx-grid { grid-template-columns: 1fr; gap: 0; }
+    .hx-stack { padding: 0 22px 8vh; }
+    .hx-btn { width: 100%; justify-content: center; padding: 16px 24px; font-size: 0.78rem; }
+    .hx-cta { padding: 7vh 22px 8vh; }
+    .hx-btn-lg { padding: 18px 24px; }
+    .hx-quote { padding: 10vh 22px; margin: 0 22px; }
+    .hx-next { padding: 9vh 22px; }
+    .hx-next-arrow { right: 22px; }
+    .hx-list li { grid-template-columns: 44px 1fr; gap: 12px; }
+    .hx-p, .hx-list li p { font-size: 1rem; }
+}
