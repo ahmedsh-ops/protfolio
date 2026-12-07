@@ -81,9 +81,18 @@ if (contactForm) {
     });
 }
 
-function raf(time) {
-    lenis.raf(time);
+function initLenis() {
+    if (typeof Lenis === "undefined") return; // library failed to load: keep native scrolling
+    const lenis = new Lenis();
+    function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+    }
     requestAnimationFrame(raf);
 }
 
-requestAnimationFrame(raf);
+if (document.readyState === "complete") {
+    initLenis();
+} else {
+    window.addEventListener("load", initLenis);
+}
