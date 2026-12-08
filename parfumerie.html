@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PARFUMERIE | AHMED.</title>
+    <meta name="description" content="Parfumerie, a fragrance storefront with a twelve-bottle catalogue, a cart that syncs to the account, and Firebase accounts behind it.">
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <link rel="stylesheet" href="PROOO/PROOO.CSS">
+    <link rel="stylesheet" href="PROOO/project.css">
+    <style>
+        /* PARFUMERIE is a longer word than the other project titles, so it needs its own scale */
+        .hx-title { font-size: clamp(2.5rem, 11.4vw, 12.5rem); }
+    </style>
+
+</head>
+
+<body>
+    <div id="dot"></div>
+    <div class="loding" id="loding">
+        <span style="animation-delay: 0s">K</span>
+        <span style="animation-delay: 0.2s">Y</span>
+        <span style="animation-delay: 0.4s">N</span>
+        <span style="animation-delay: 0.6s">E</span>
+        <span style="animation-delay: 0.8s">X</span>
+    </div>
+    <div class="web" id="web">
+        <nav id="nav">
+            <div class="logo">
+                <h1 id="h1">AHMED.</h1>
+                <div class="clock">CAI / EGY - <span id="time"></span></div>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul id="nav-links">
+                <li><a id="nav1" class="nav" href="index.html">HOME</a></li>
+                <li><a id="nav2" class="nav" href="work.html">WORKS</a></li>
+                <li><a id="nav3" class="nav" href="about.html">ABOUT</a></li>
+                <li><a id="nav4" class="a rep" href="#connect">CONTACT</a></li>
+                <li><a id="nav5" class="a cv-btn" href="Ahmed_Sherif_CV.pdf" download>CV</a></li>
+            </ul>
+        </nav>
+
+        <main class="hx">
+
+            <section class="hx-hero">
+                <div class="hx-kicker reveal">[ SELECTED WORK / 2025 ]</div>
+                <h1 class="hx-title reveal">PARFUMERIE</h1>
+                <div class="hx-rule reveal"></div>
+                <p class="hx-sub reveal">FRAGRANCE E-COMMERCE PLATFORM</p>
+                <p class="hx-statement reveal">A perfume house<br><em>you can check out from.</em></p>
+                <a class="hx-btn reveal" href="https://ahmedsh-ops.github.io/Parfumerie/" target="_blank" rel="noopener">VISIT LIVE SITE <span>&#8599;</span></a>
+                <div class="hx-scroll"><span>SCROLL</span><i></i></div>
+            </section>
+
+            <figure class="hx-lead reveal-img">
+                <img src="PROOO/parfumerie-mock-01.webp" alt="Parfumerie home page, full-bleed hero with the Jacqueline bottle, in a browser window">
+            </figure>
+
+            <section class="hx-meta">
+                <div class="hx-meta-item"><span>YEAR</span><p>2025</p></div>
+                <div class="hx-meta-item"><span>ROLE</span><p>Design &amp; Frontend</p></div>
+                <div class="hx-meta-item"><span>STACK</span><p>HTML &middot; CSS &middot; JS &middot; Firebase</p></div>
+                <div class="hx-meta-item"><span>SCOPE</span><p>8 pages, 12 fragrances</p></div>
+            </section>
+
+            <section class="hx-block">
+                <div class="hx-num reveal">01</div>
+                <div class="hx-body">
+                    <h2 class="hx-h2 reveal">The brief</h2>
+                    <p class="hx-p reveal">Perfume is sold on atmosphere, not on specs. You cannot smell a website, so the page has to do the work the bottle would do in a shop: the light, the paper, the weight of the type. But a shop that only looks good is a poster. Jacqueline needed both, the mood and a working till, so the brief was a storefront that feels like a printed catalogue and still lets someone pick a size, put it in a cart, sign in, and come back to find it waiting.</p>
+                </div>
+            </section>
+
+            <section class="hx-block">
+                <div class="hx-num reveal">02</div>
+                <div class="hx-body">
+                    <h2 class="hx-h2 reveal">What I built</h2>
+                    <ol class="hx-list">
+                        <li class="reveal"><span>01</span><p>A full-bleed hero with a paper-texture layer and a gradient overlay, so a photograph holds type at any screen size.</p></li>
+                        <li class="reveal"><span>02</span><p>A twelve-fragrance catalogue, each with sizes and a detail modal that opens without leaving the page.</p></li>
+                        <li class="reveal"><span>03</span><p>A cart that lives in localStorage and syncs to Firestore the moment someone signs in.</p></li>
+                        <li class="reveal"><span>04</span><p>Signup, login and a profile page on Firebase Authentication, with the nav swapping LOGIN for PROFILE.</p></li>
+                        <li class="reveal"><span>05</span><p>Eight pages end to end: home, shop, sale, blog, contact, cart, login and profile.</p></li>
+                        <li class="reveal"><span>06</span><p>Editorial split sections, testimonials and a newsletter block, because a perfume house sells with words as much as pictures.</p></li>
+                    </ol>
+                </div>
+            </section>
+
+            <section class="hx-gallery">
+                <figure class="reveal-img"><img src="PROOO/parfumerie-mock-02.webp" alt="Parfumerie shop page with the fragrance grid"></figure>
+                <figure class="reveal-img"><img src="PROOO/parfumerie-mock-03.webp" alt="Parfumerie cart page with three fragrances and an order summary"></figure>
+            </section>
+
+            <section class="hx-block">
+                <div class="hx-num reveal">03</div>
+                <div class="hx-body">
+                    <h2 class="hx-h2 reveal">The details that mattered</h2>
+                    <div class="hx-grid">
+                        <div class="hx-card reveal"><span>COLOUR</span><p>Two colours do everything. #2A2826 for the dark blocks, #EFEBE5 for paper, white for the type that sits on top. There is no accent colour at all, the photography supplies it.</p></div>
+                        <div class="hx-card reveal"><span>TYPE</span><p>Three families, each with a job. Bodoni Moda for display, Cormorant Garamond for reading, Montserrat for anything a customer clicks.</p></div>
+                        <div class="hx-card reveal"><span>LAYOUT</span><p>Flexbox for flow, CSS Grid for the product rows. Breakpoints at 900 and 480, so the grid folds cleanly to two and then one.</p></div>
+                        <div class="hx-card reveal"><span>TEXTURE</span><p>A fixed paper layer over a gradient overlay on the hero. It is the cheapest trick on the site and the one that makes it read as print.</p></div>
+                        <div class="hx-card reveal"><span>CART</span><p>localStorage first, Firestore second. The cart survives a refresh without an account, and follows the customer once there is one.</p></div>
+                        <div class="hx-card reveal"><span>AUTH</span><p>Firebase handles signup, login and the profile page, and the cart merges into the account on the way in rather than replacing it.</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="hx-stack">
+                <span class="hx-kicker reveal">BUILT WITH</span>
+                <ul class="hx-chips reveal">
+                    <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Firebase Auth</li><li>Firestore</li><li>localStorage</li><li>CSS Grid</li>
+                </ul>
+            </section>
+
+            <section class="hx-quote">
+                <p class="reveal">Sold on atmosphere.<br><em>Finished with a till.</em></p>
+            </section>
+
+            <div class="hx-cta">
+                <a class="hx-btn hx-btn-lg reveal" href="https://ahmedsh-ops.github.io/Parfumerie/" target="_blank" rel="noopener">VISIT LIVE SITE <span>&#8599;</span></a>
+            </div>
+
+            <a class="hx-next" href="hanssen.html">
+                <span class="hx-kicker">NEXT PROJECT</span>
+                <h3>HANSSEN</h3>
+                <span class="hx-next-arrow">&rarr;</span>
+            </a>
+
+        </main>
+    </div>
+
+<footer class="FOOTER">
+        <div class="top-footer">
+            <div class="left">
+                <h2>Let’s talk.</h2>
+                <a class="email" href="mailto:a.sherif.student@gmail.com">a.sherif.student@gmail.com</a>
+            </div>
+            <div class="grid-footer">
+                <div class="col">
+                    <span class="title">Social</span>
+                    <a href="https://github.com/ahmedsh-ops" target="_blank">GitHub</a>
+                    <a href="https://linkedin.com/in/ahmedsherifhasabo" target="_blank">LinkedIn</a>
+                </div>
+                <div class="col">
+                    <span class="title">Location</span>
+                    <span class="a">Cairo, EG</span>
+                    <span class="a">Available Worldwide</span>
+                </div>
+            </div>
+        </div>
+        <Div>
+            <H2 class="logofooter">AHMED.</H2>
+        </Div>
+        <div class="bottom-footer">
+            <div class="logo-bottom">
+                <div style="width: 20px; height: 20px;">
+                    <svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z">
+                        </path>
+                    </svg>
+                </div>
+                <span>© Ahmed Sherif 2026</span>
+            </div>
+            <div class="links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="PROOO/PROOO.JS"></script>
+    <script src="PROOO/project.js"></script>
+</body>
+
+</html>
