@@ -786,6 +786,12 @@ header div .contant {
 
     .web nav {
         padding: 0 20px;
+        transition: transform 2.5s ease;
+    }
+
+    .web nav:has(#nav-links.active){
+        filter: none;
+        mix-blend-mode: normal;
     }
 
     .web nav h1 {
