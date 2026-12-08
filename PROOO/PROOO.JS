@@ -51,9 +51,19 @@ if (contactForm) {
         e.preventDefault();
         const btn = this.querySelector('button');
         const originalText = btn.textContent;
+        const name = this.elements["name"].value.trim();
+        const email = this.elements["email"].value.trim();
+        const message = this.elements["message"].value.trim();
         btn.textContent = "SENDING...";
 
-        /* للمرة الأولى فقط، سيصلك إيميل تفعيل من FormSubmit، قم بتأكيده لتبدأ بتلقي الرسائل */
+        function openMailClient() {
+            const body = name + " (" + email + ")\n\n" + message;
+            window.location.href = "mailto:a.sherif.student@gmail.com"
+                + "?subject=" + encodeURIComponent("New message from your portfolio")
+                + "&body=" + encodeURIComponent(body);
+            btn.textContent = originalText;
+        }
+
         fetch("https://formsubmit.co/ajax/a.sherif.student@gmail.com", {
             method: "POST",
             headers: {
@@ -61,29 +71,33 @@ if (contactForm) {
                 'Accept': 'application/json'
             },
             body: JSON.stringify({
-                name: this.name.value,
-                email: this.email.value,
-                message: this.message.value,
+                name: name,
+                email: email,
+                message: message,
                 _subject: "New Message from Portfolio"
             })
         })
             .then(response => response.json())
             .then(data => {
+                if (data && String(data.success) === "false") {
+                    throw new Error(data.message || "FormSubmit rejected the message");
+                }
                 alert("Message sent successfully!");
-                this.reset();
+                contactForm.reset();
                 btn.textContent = originalText;
             })
             .catch(error => {
                 console.log(error);
-                alert("Error sending message.");
-                btn.textContent = originalText;
+                openMailClient();
             });
     });
 }
 
 function raf(time) {
-    lenis.raf(time);
-    requestAnimationFrame(raf);
+    if (typeof lenis !== "undefined" && lenis) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+    }
 }
 
 requestAnimationFrame(raf);
