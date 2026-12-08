@@ -1045,11 +1045,12 @@ header div .contant {
     margin: 0;
 }
 
-/* --- Skills --- */
+/* --- Skills Marquee --- */
 .SKILLS {
     width: 100%;
     background-color: #F5F5F5;
     padding: 100px 0;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1064,181 +1065,40 @@ header div .contant {
     text-align: center;
 }
 
-.skills-grid {
-    width: calc(100% - 100px);
-    max-width: 1560px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    border-top: 1px solid #CACACA;
-    border-left: 1px solid #CACACA;
-}
-
-.skill {
+.marquee-container {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
     position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    padding: 46px 24px 34px;
-    border-right: 1px solid #CACACA;
-    border-bottom: 1px solid #CACACA;
+    /* Removed display: flex to allow the contents to expand past 100% width */
+}
+
+.marquee {
+    display: inline-block;
+    width: max-content;
+    white-space: nowrap;
+    animation: marquee 20s linear infinite;
+    will-change: transform;
+}
+
+.marquee span {
+    font-size: 4rem;
+    font-family: "Playfair Display", serif;
     color: #0b0b0b;
-    transition: background-color 0.35s ease;
+    margin: 0 40px;
 }
 
-.skill-num {
-    position: absolute;
-    top: 16px;
-    left: 18px;
-    font-size: 0.58rem;
-    letter-spacing: 0.2em;
-    color: #bdbdbd;
-    transition: color 0.35s ease;
-}
-
-.skill-ic {
-    width: 44px;
-    height: 44px;
-    flex: none;
-    transition: transform 0.35s ease;
-}
-
-.skill-name {
-    font-size: 1.3rem;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    text-align: center;
-    line-height: 1.15;
-}
-
-.skill-cat {
-    font-size: 0.55rem;
-    letter-spacing: 0.26em;
-    text-transform: uppercase;
-    color: #8a8a8a;
-    margin-top: -6px;
-}
-
-.skill:hover {
-    background-color: #ffffff;
-}
-
-.skill:hover .skill-ic {
-    transform: translateY(-4px);
-}
-
-.skill:hover .skill-num {
+.marquee span.dot {
     color: #ff4925;
 }
 
-/* JavaScript tile */
-.skill-core {
-    background-color: #ff4925;
-    border-color: #ff4925;
-    color: #F5F5F5;
-}
-
-.skill-core:hover {
-    background-color: #ff4925;
-}
-
-.skill-core .skill-num,
-.skill-core .skill-cat {
-    color: rgba(255, 255, 255, 0.78);
-}
-
-.skill-tag {
-    position: absolute;
-    top: 16px;
-    right: 18px;
-    font-size: 0.5rem;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.9);
-}
-
-/* closing black tile */
-.skill-statement {
-    background-color: #0b0b0b;
-    border-color: #0b0b0b;
-    color: #F5F5F5;
-    justify-content: center;
-    padding: 30px 26px;
-}
-
-.skill-statement:hover {
-    background-color: #0b0b0b;
-}
-
-.skill-statement p {
-    font-size: 1rem;
-    font-style: italic;
-    line-height: 1.45;
-    text-align: center;
-}
-
-.skill-statement b {
-    color: #ff4925;
-    font-style: normal;
-    font-weight: 500;
-}
-
-@media (max-width: 1000px) {
-    .SKILLS {
-        padding: 70px 0;
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
     }
 
-    .SKILLS h2 {
-        font-size: 2.2rem;
-        margin-bottom: 34px;
-    }
-
-    .skills-grid {
-        width: calc(100% - 40px);
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .skill {
-        gap: 12px;
-        padding: 34px 14px 26px;
-    }
-
-    .skill-ic {
-        width: 34px;
-        height: 34px;
-    }
-
-    .skill-name {
-        font-size: 1rem;
-    }
-
-    .skill-cat {
-        font-size: 0.48rem;
-        letter-spacing: 0.18em;
-    }
-
-    .skill-statement {
-        padding: 22px 14px;
-    }
-
-    .skill-statement p {
-        font-size: 0.8rem;
-        line-height: 1.35;
-    }
-}
-
-@media (max-width: 600px) {
-    .skills-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .skill-name {
-        font-size: 0.95rem;
-    }
-
-    .skill-statement p {
-        font-size: 0.72rem;
+    100% {
+        transform: translateX(-50%);
     }
 }
 
@@ -1311,6 +1171,10 @@ header div .contant {
 }
 
 @media (max-width: 1000px) {
+    .marquee span {
+        font-size: 2.5rem;
+    }
+
     .TESTIMONIALS h2 {
         font-size: 3rem;
     }
